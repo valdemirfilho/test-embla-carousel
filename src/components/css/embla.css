@@ -1,0 +1,110 @@
+.embla {
+  /* max-width: 1280px; */
+  margin: auto;
+  --slide-height: auto;
+  --slide-spacing: 4rem;
+  --slide-size: 100%;
+}
+
+.embla__viewport {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  margin-left: calc(var(--slide-spacing) * -1);
+}
+
+.embla__slide {
+  transform: translate3d(0, 0, 0);
+  flex: 0 0 var(--slide-size);
+  min-width: 0;
+  padding-left: var(--slide-spacing);
+}
+
+.embla__slide__container {
+  /* white-space: pre-line; */
+  /* box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast); */
+  outline: 1px solid white;
+  outline-offset: -1px;
+  border-radius: 1.8rem;
+  font-size: 1rem;
+  height: var(--slide-height);
+  user-select: none;
+  text-wrap: balance;
+  padding: 3rem;
+}
+
+@media (width >= 768px) {
+  .embla__slide {
+    --slide-size: 60%;
+  }
+
+  .embla-thumbs__container {
+    justify-content: center;
+  }
+}
+
+.embla-thumbs {
+  --thumbs-slide-spacing: 0.8rem;
+  --thumbs-slide-height: 6rem;
+  margin-bottom: var(--thumbs-slide-spacing);
+}
+.embla-thumbs__viewport {
+  overflow: hidden;
+  /* border: 1px solid green; */
+}
+
+.embla-thumbs__container {
+  /* max-width: 1280px; */
+  display: flex;
+  flex-direction: row;
+  margin-left: calc(var(--thumbs-slide-spacing) * -1);
+  /* margin: auto; */
+  /* border: 1px solid red; */
+  /* justify-content: center; */
+}
+
+.embla-thumbs__slide {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding-left: var(--thumbs-slide-spacing);
+}
+
+/* @media (min-width: 576px) { */
+/* .embla-thumbs__slide { */
+/* flex: 1 0 10%; */
+/* } */
+/* } */
+
+.embla-thumbs__slide__container {
+  /* word-break: keep-all; */
+  border-radius: 1.8rem;
+  -webkit-tap-highlight-color: rgba(var(--text-high-contrast-rgb-value), 0.5);
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  touch-action: manipulation;
+  /* display: inline-flex; */
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  padding: 1rem;
+  margin: 0;
+  box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--detail-high-contrast);
+  /* display: flex; */
+  /* align-items: center; */
+  /* justify-content: center; */
+  /* height: var(--thumbs-slide-height); */
+  /* width: fit-content; */
+  padding: 8px 16px;
+}
+
+.embla-thumbs__slide--selected .embla-thumbs__slide__container {
+  color: var(--text-body);
+}
